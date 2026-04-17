@@ -40,7 +40,8 @@ public class AppSucursalBancaria {
     static void crearCliente() {
 
         System.out.println("Dime el dni del cliente");
-        String dni = entrada.nextLine();
+        //Comprobar que el cliente no existe 
+        String dni = validarDni();
         System.out.println("Dime el nombre del cliente");
         String nombre = entrada.nextLine();
         System.out.println("Dime los apellidos del cliente");
@@ -52,6 +53,9 @@ public class AppSucursalBancaria {
         System.out.println("Dime la fecha de nacimiento del cliente AAAA-MM-DD");
         String fecha = entrada.nextLine();
 
+    //Hacer un metodo Intentar insertar un cliente que ya existe en la sucursal
+
+        
         clientes.add(new Cliente(dni,nombre, apellidos, direccion, ciudad, LocalDate.parse(fecha)));
         System.out.println("El cliente de nombre "+nombre+" "+apellidos+" se ha creado correctamente");
     }
@@ -72,6 +76,21 @@ public class AppSucursalBancaria {
         System.out.println("La cuenta a nombre de "+cliente.nombreCompleto()+" se ha creado correctamente");
     }
 
+    //ejmplo lanzar excepcion para capturarlo dentro del mismo metodo 
+    static String validarDni(){
+        while (true) {
+            try{
+                String s = entrada.nextLine();
+                for (Cliente c:clientes){
+                if (c.getDni().equals(s)) throw new ClienteExisteException(c);
+                }
+            return s;
+            }
+            catch(ClienteExisteException e) {
+                System.out.println(e);
+            }
+        }
+    }
     static Cliente validarCliente() {
         String dni;
         while(true){
@@ -89,7 +108,6 @@ public class AppSucursalBancaria {
         }
     }        
 
-        
     static Cuenta validarCuenta(Cliente cliente){
         int opcion;
         while(true){
