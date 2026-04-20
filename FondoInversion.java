@@ -20,5 +20,22 @@ public class FondoInversion extends Cuenta {
         s += obtenerMovimientos();
         System.out.println(s);
     }
+     @Override
+     public void retiro(double cantidad) throws RetiroNoValidoException {
+        if (cantidad < 500) throw new RetiroNoValidoException("retiro minimo 500€ ");
+        if (saldo - cantidad < 3000) throw new RetiroNoValidoException("saldo insuficiente debe haber un saldo de 300 en el fondo de inversion, saldo actual:"+saldo);
+        if (cantidad < 0) throw new RetiroNoValidoException("retiro negativo");
+        this.confirmarRetiro(cantidad);
+        this.calcularIntereses();
+
+
+     }
+     @Override
+     public void ingreso(double cantidad) throws IngresoNoValidoException {
+        if (cantidad < 0) throw new IngresoNoValidoException("el ingreso no puede ser negativo");
+        if (cantidad <500)throw new IngresoNoValidoException("Minimo 500€ para ingresar");
+        this.confirmarIngreso(cantidad);
+        this.calcularIntereses();
+     }
     
 }

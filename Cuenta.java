@@ -53,44 +53,27 @@ public abstract class Cuenta {
     // MÉTODOS ABSTRACTOS
     //////////////////////////////////////////////////////
     public abstract void verDatos();
+    public abstract void retiro(double cantidad) throws RetiroNoValidoException;
+    public abstract void ingreso(double cantidad) throws IngresoNoValidoException;
     //////////////////////////////////////////////////////
     // MÉTODOS
     //////////////////////////////////////////////////////
-
-    public void ingreso(double cantidad) {
-
-        // el ingreso debe ser positivo
-        if (cantidad < 0) {
-            System.out.println("ERROR: No se puede ingresar una cantidad negativa");
-            return;
-        }
-
+        
+    protected void confirmarIngreso(Double cantidad){
         // se ingresa y se registra
         saldo += cantidad;
         movimientos.add(new Movimiento(LocalDateTime.now(), cantidad, Movimiento.INGRESO));
         System.out.println("Se han ingresado correctamente "+cantidad+"€ en la cuenta "+numeroCuenta);
+        
     }
 
-    public void retiro(double cantidad) {
-
-        // el retiro debe ser positivo
-        if (cantidad < 0) {
-            System.out.println("ERROR: No se puede retirar una cantidad negativa");
-            return;
-        }
-
-        // si no hay suficiente saldo
-        if (cantidad > saldo) {
-            System.out.println("ERROR: No hay suficiente saldo");
-            return;
-        }
-
-        // se retira y se registra
+    // se retira y se registra
+        protected void confirmarRetiro(Double cantidad){
         saldo -= cantidad;
         movimientos.add(new Movimiento(LocalDateTime.now(), cantidad, Movimiento.RETIRO));
         System.out.println("Se han retirado correctamente "+cantidad+"€ de la cuenta "+numeroCuenta);
-    }
-
+        }
+ 
     protected String obtenerMovimientos() {
         String s = "";
         for (Movimiento m : movimientos) {
@@ -100,7 +83,6 @@ public abstract class Cuenta {
     }
 
     
-
     @Override
     public String toString() {
         return "Cuenta [numeroCuenta=" + numeroCuenta + ", titular=" + titular.clienteCompleto() + "]";
