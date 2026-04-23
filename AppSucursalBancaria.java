@@ -47,9 +47,9 @@ public class AppSucursalBancaria {
         //Comprobar que el cliente no existe 
         String dni = validarDni();
         System.out.println("Dime el nombre del cliente");
-        String nombre = entrada.nextLine();
+        String nombre = validarCadena();
         System.out.println("Dime los apellidos del cliente");
-        String apellidos = entrada.nextLine();
+        String apellidos = validarCadena();
         System.out.println("Dime la dirección del cliente");
         String direccion = entrada.nextLine();
         System.out.println("Dime la ciudad de residencia del cliente");
@@ -81,7 +81,22 @@ public class AppSucursalBancaria {
         System.out.println("La cuenta a nombre de "+cliente.nombreCompleto()+" se ha creado correctamente");
     }
 
-    //ejmplo lanzar excepcion para capturarlo dentro del mismo metodo 
+    static String validarCadena(){
+        while (true) {
+            try{
+                String s = entrada.nextLine();
+                //comparar la cadena con una expresion regular 
+                if (s.matches("[a-zA-ZñÑáéíóuÁÉÍÓÚüÜ\\s]+"))
+                    return s;
+                else throw new CadenaNoValidaException("La cadena no puede contener numeros ni caracteres especiales");
+            }
+            catch(CadenaNoValidaException e) {
+                System.out.println(e);
+            }
+        }
+    }
+
+    //metodo para comprobar que una cadena de nombre es valida
     static String validarDni(){
         while (true) {
             try{
