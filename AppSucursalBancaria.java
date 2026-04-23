@@ -152,15 +152,18 @@ public class AppSucursalBancaria {
         }
 
         // seleccionamos una cuenta
-        int numCuenta;
+        int numCuenta=0;
         do {
-            System.out.println("Selecciona un número de cuenta");
-            for (Cuenta c : cuentas) {
-                System.out.println(c.toString());
-            }
-            numCuenta = Integer.parseInt(entrada.nextLine());  
+            try {
+                System.out.println("Selecciona un número de cuenta");
+                for (Cuenta c : cuentas) {
+                    System.out.println(c.toString());
+                }
+                numCuenta = Integer.parseInt(entrada.nextLine());
+            } catch (NumberFormatException e) {
+               System.out.println("Debe introducir un numero de cuenta valido");
+            }  
         } while (!validarCuenta(numCuenta));
-
         // mostramos el menú de la cuenta
         seleccionarOpcionCuenta();
     }
@@ -218,14 +221,17 @@ public class AppSucursalBancaria {
         }
     }
 
-
-    static void retirar() {
-        System.out.println("Indica la cantidad a retirar");
-        int cantidad = Integer.parseInt(entrada.nextLine());    
+    static void retirar() { 
         try {
+            System.out.println("Indica la cantidad a retirar");
+            int cantidad = Integer.parseInt(entrada.nextLine());   
             cuentaActiva.retiro(cantidad);
+        }catch(NumberFormatException e){
+            System.out.println("Debe introducir una cantidad valida para ingresar");
         } catch (RetiroNoValidoException e) {
             System.out.println(e);
+        } catch (Exception e) {
+            System.out.println("Error:" + e.getMessage());
         }
     }
 
